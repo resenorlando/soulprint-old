@@ -85,7 +85,7 @@ def run_demo(dispatch: Dispatch, *, backend: str, interactive: bool = False) -> 
         print(f"[plan] accepted in this demo: {candidate['id']} (no reservation created)")
         if attempt == 0:
             excluded.add(candidate["id"])
-            print(f"[disruption] simulated gig cancellation: {candidate['id']}; replanning requires fresh approval")
+            print(f"[disruption] simulated screening cancellation: {candidate['id']}; replanning requires fresh approval")
 
 
 def main() -> None:

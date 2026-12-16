@@ -8,7 +8,7 @@ Soulprint finds the unexpected interest two people have in common and gives thei
 
 ## A reason to meet, not another profile
 
-Two strangers in London independently save *Soft Static — Basement Session*, an obscure video from an underground math rock band. Neither would necessarily put it on a profile. But “Want to see Soft Static on Thursday?” is a better opening than “We both like music,” and it gives them something to do together.
+Two strangers in London independently save *Adele — Live at the Royal Albert Hall*, a real concert film. Neither would necessarily put it on a profile. But “Want to see the concert film on Thursday?” is a better opening than “We both like music,” and it gives them something to do together. The London screenings below are fictional demo listings; Soulprint is not affiliated with Adele or the Royal Albert Hall.
 
 Most profiles make people summarise themselves in broad categories, while the details that make a connection distinctive sit in separate watchlists, bookmarks and recaps. Exchanging entire histories would solve the wrong problem. And even after a good match, somebody still has to find an event, compare schedules, negotiate the cost and restart the conversation if it falls through.
 
@@ -16,11 +16,11 @@ The relationship-science motivation is modest: [research on friendship formation
 
 ## Built in this hackathon
 
-The public prototype runs the **fictional Soft Static scenario** end to end, from approved picks to a newly approved fallback plan. It runs locally without credentials and uses real Modal functions in cloud mode.
+The public prototype runs a **fictional concert-film screening scenario** end to end, from approved picks to a newly approved fallback plan. It runs locally without credentials and uses real Modal functions in cloud mode.
 
 - **Discover and reveal separately.** The CLI applies per-run HMAC-SHA-256 blinding and compares approved IDs in one trusted process. Both sample participants approve the comparison before a count is shown. Both approve reveal before an allowlisted label is released. This is **not** distributed private set intersection.
 - **Choose work and fan it out.** The caller shortlists relevant catalog entries through deterministic tag matching or an optional Claude adapter. On Modal, `score_candidate.starmap` dispatches one scoring invocation per shortlisted entry. The verified run used deterministic shortlisting.
-- **Negotiate and recover.** Each side can veto a candidate independently. The caller chooses the feasible plan with the largest utility product, asks for both approvals, then simulates a gig cancellation. It excludes that gig, fans out again, and asks both people to approve the replacement.
+- **Negotiate and recover.** Each side can veto a candidate independently. The caller chooses the feasible plan with the largest utility product, asks for both approvals, then simulates a screening cancellation. It excludes that screening, fans out again, and asks both people to approve the replacement.
 - **What isn't live.** Bookings and identity reveal are not implemented. Approvals in the recorded run are scripted; interactive mode collects two decisions in one terminal, not from authenticated devices. The documentary or staged second-overlap concept, if shown in the film, is illustrative UI only. There is no search-history importer, second comparison round, trained utility model, or live calendar or booking integration.
 
 ## Why Modal
@@ -29,8 +29,8 @@ The General Track asks for a real task and a clear trace of **what the agent dec
 
 | Rubric step | What the judge can inspect |
 | --- | --- |
-| **What the agent decides** | Use the released hook to shortlist four gigs from a fictional catalog. After cancellation, remove Relay from consideration and shortlist the three remaining gigs. |
-| **What runs on Modal** | One stateless invocation of `score_candidate` per shortlisted gig. Its inputs are a candidate ID and two sets of candidate-specific budget, availability and reachability flags, format ratings and short-trip flags. It never receives item histories or complete calendars. |
+| **What the agent decides** | Use the released hook to shortlist four screenings from a fictional catalog. After cancellation, remove Relay from consideration and shortlist the three remaining screenings. |
+| **What runs on Modal** | One stateless invocation of `score_candidate` per shortlisted screening. Its inputs are a candidate ID and two sets of candidate-specific budget, availability and reachability flags, format ratings and short-trip flags. It never receives item histories or complete calendars. |
 | **What comes back** | Candidate ID, mutual feasibility, and one utility per participant. Relay wins with 7 × 6 = 42; after cancellation, Vault wins with 4 × 4 = 16. These are fixture utilities, not benchmarks or measures of compatibility. |
 | **What happens next** | The caller makes the Nash choice and asks both people for a new approval. The first approval doesn't carry over, and the demo creates no reservation. |
 
@@ -38,7 +38,7 @@ Scoring different candidates is independent, so the work maps cleanly onto Modal
 
 ## Live run
 
-`modal run soulprint/app.py` completed on Modal using **fictional demo data** and scripted approvals. Here is the demo trace, including both batches of worker results and the recovery after the gig cancellation:
+`modal run soulprint/app.py` completed on Modal using **fictional demo data** and scripted approvals. Here is the demo trace, including both batches of worker results and the recovery after the screening cancellation:
 
 ```text
 Soulprint | FICTIONAL DEMO DATA | Nia + Jo | Modal
@@ -46,28 +46,28 @@ Soulprint | FICTIONAL DEMO DATA | Nia + Jo | Modal
 [consent] compare approved items: Nia=yes, Jo=yes
 [overlap] 1 shared approved item; no item IDs disclosed
 [consent] reveal approved hooks: Nia=yes, Jo=yes
-[overlap] released hook: Soft Static — Basement Session
+[overlap] released hook: Adele — Live at the Royal Albert Hall
 [agent] deterministic tag matching: form, loop, relay, vault
 [Modal] dispatch 4 score_candidate job(s), one per candidate
 [Modal] form: feasible=False, U_A=0, U_B=6, product=0
 [Modal] loop: feasible=False, U_A=0, U_B=0, product=0
 [Modal] relay: feasible=True, U_A=7, U_B=6, product=42
 [Modal] vault: feasible=True, U_A=4, U_B=4, product=16
-[agent] Nash winner: Relay — intimate live set | London, Thursday 18:30 | £25 each
+[agent] Nash winner: Relay — concert film screening | London, Thursday 18:30 | £25 each
 [consent] plan relay: Nia=yes, Jo=yes
 [plan] accepted in this demo: relay (no reservation created)
-[disruption] simulated gig cancellation: relay; replanning requires fresh approval
+[disruption] simulated screening cancellation: relay; replanning requires fresh approval
 [agent] deterministic tag matching: form, loop, vault
 [Modal] dispatch 3 score_candidate job(s), one per candidate
 [Modal] form: feasible=False, U_A=0, U_B=6, product=0
 [Modal] loop: feasible=False, U_A=0, U_B=0, product=0
 [Modal] vault: feasible=True, U_A=4, U_B=4, product=16
-[agent] Nash winner: Vault — basement gig | London, Friday 19:00 | £18 each
+[agent] Nash winner: Vault — basement screening | London, Friday 19:00 | £18 each
 [consent] plan vault: Nia=yes, Jo=yes
 [plan] accepted in this demo: vault (no reservation created)
 ```
 
-[Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-2Y4WAad5y7fCYaXPZHLPSQ) (requires workspace access). No reservation was created.
+[Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-CtdmituPq8LjETfqzcRLjm) (requires workspace access). No reservation was created.
 
 ## Architecture vision
 
@@ -134,7 +134,7 @@ See [the prototype's actual data flow and threat model](docs/ARCHITECTURE.md) fo
 
 ## Why this fits the judging rubric
 
-- **A task with a result people can understand.** “Find a Soft Static gig both of us can make, and find another if it falls through” has a clearer success condition than “match compatible people.”
+- **A task with a result people can understand.** “Find a screening of the Adele concert film both of us can make, and find another if it falls through” has a clearer success condition than “match compatible people.”
 - **Cloud work you can inspect.** The live trace shows the shortlist, four cloud invocations, both sides' results, the decision, and three new invocations on replan. Modal is on the scoring path, not just hosting the UI.
 - **Agent decisions and human boundaries.** The agent decides which work is worth running and what to suggest next. People decide what to disclose and whether to accept the proposed plan. The next iteration would extend that same boundary to real bookings.
 

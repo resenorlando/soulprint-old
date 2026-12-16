@@ -68,7 +68,7 @@ def test_shortlist_skips_unrelated_and_cancelled_candidates(monkeypatch):
     fixture = json.loads(FIXTURE.read_text())
     unrelated = dict(fixture["catalog"][0], id="unrelated", tags=["unrelated"])
     candidates, source = shortlist(
-        ("Soft Static — Basement Session",), [*fixture["catalog"], unrelated], {"relay"}
+        ("Adele — Live at the Royal Albert Hall",), [*fixture["catalog"], unrelated], {"relay"}
     )
     assert source == "deterministic tag matching"
     assert [c["id"] for c in candidates] == ["form", "loop", "vault"]
@@ -94,20 +94,20 @@ def test_replan_dispatches_again_and_requires_fresh_approval(monkeypatch, capsys
     assert "accepted in this demo: vault" not in trace
 
 
-def test_soft_static_demo_scores_and_simulated_cancellation(monkeypatch, capsys):
+def test_screening_demo_scores_and_simulated_cancellation(monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     run_demo(lambda jobs: [score_candidate(*job) for job in jobs], backend="local")
     trace = capsys.readouterr().out
     for line in [
-        "[overlap] released hook: Soft Static — Basement Session",
+        "[overlap] released hook: Adele — Live at the Royal Albert Hall",
         "[local] dispatch 4 score_candidate job(s), one per candidate",
         "[local] relay: feasible=True, U_A=7, U_B=6, product=42",
         "[local] vault: feasible=True, U_A=4, U_B=4, product=16",
         "[local] form: feasible=False, U_A=0, U_B=6, product=0",
         "[local] loop: feasible=False, U_A=0, U_B=0, product=0",
-        "[agent] Nash winner: Relay — intimate live set | London, Thursday 18:30 | £25 each",
-        "[disruption] simulated gig cancellation: relay; replanning requires fresh approval",
+        "[agent] Nash winner: Relay — concert film screening | London, Thursday 18:30 | £25 each",
+        "[disruption] simulated screening cancellation: relay; replanning requires fresh approval",
         "[local] dispatch 3 score_candidate job(s), one per candidate",
-        "[agent] Nash winner: Vault — basement gig | London, Friday 19:00 | £18 each",
+        "[agent] Nash winner: Vault — basement screening | London, Friday 19:00 | £18 each",
     ]:
         assert line in trace
