@@ -40,7 +40,7 @@ def run_demo(dispatch: Dispatch, *, backend: str, interactive: bool = False) -> 
     if count is None:
         print("[overlap] comparison declined")
         return
-    print(f"[overlap] {count} shared approved items; no item IDs disclosed")
+    print(f"[overlap] {count} shared approved {'item' if count == 1 else 'items'}; no item IDs disclosed")
     if not count:
         return
     hooks = reveal_hooks(
@@ -85,7 +85,7 @@ def run_demo(dispatch: Dispatch, *, backend: str, interactive: bool = False) -> 
         print(f"[plan] accepted in this demo: {candidate['id']} (no reservation created)")
         if attempt == 0:
             excluded.add(candidate["id"])
-            print(f"[disruption] simulated cancellation: {candidate['id']}; replanning requires fresh approval")
+            print(f"[disruption] simulated class cancellation: {candidate['id']}; replanning requires fresh approval")
 
 
 def main() -> None:

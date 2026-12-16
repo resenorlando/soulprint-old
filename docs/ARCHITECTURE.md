@@ -7,7 +7,7 @@ The repository demonstrates one end-to-end task: find a meeting that respects tw
 1. The CLI loads two fictional participant records into a **single trusted process**. The inputs model already-approved item IDs, not full histories. IDs are exact, stable strings; no fuzzy matching is performed.
 2. Each set is deduplicated and converted to HMAC-SHA-256 tokens using a shared, random 32-byte key created for this run. The comparison operates on tokens; neither the tokens nor the key leave the process.
 3. The CLI requires both comparison decisions before emitting the overlap count. The count does not disclose IDs.
-4. A separate pair of decisions gates hook release. The CLI intersects both token sets with an explicit fixture hook allowlist, then resolves eligible IDs to human-readable labels. Other matching IDs remain undisclosed. Identity reveal is not implemented; Maya and Alex are sample display names.
+4. A separate pair of decisions gates hook release. The CLI intersects both token sets with an explicit fixture hook allowlist, then resolves eligible IDs to human-readable labels. Other matching IDs remain undisclosed. Identity reveal is not implemented; Nia and Jo are sample display names.
 
 ## Agent loop and Modal fan-out
 

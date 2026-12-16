@@ -39,16 +39,17 @@ def test_hard_constraints_veto_either_side(constraint, feasible_signals):
 
 def test_candidate_local_constraints_do_not_include_private_values():
     fixture = json.loads(FIXTURE.read_text())
-    maya, alex = (participant["profile"] for participant in fixture["participants"])
+    nia, jo = (participant["profile"] for participant in fixture["participants"])
     activities = {candidate["id"]: candidate for candidate in fixture["catalog"]}
-    winner = assess(activities["jazz-listening-bar"], maya)
+    winner = assess(activities["kiln"], nia)
     assert winner == {
         "within_budget": True, "available": True, "reachable": True,
         "format_rating": 5, "short_trip": True,
     }
-    assert not assess(activities["early-session"], maya)["available"]
-    assert not assess(activities["ticketed-concert"], alex)["within_budget"]
-    assert not assess(activities["ticketed-concert"], alex)["reachable"]
+    assert not assess(activities["loop"], nia)["available"]
+    assert not assess(activities["loop"], jo)["available"]
+    assert not assess(activities["form"], nia)["within_budget"]
+    assert not assess(activities["loop"], jo)["reachable"]
 
 
 def test_nash_selects_maximum_product_with_deterministic_tie_break():
@@ -66,10 +67,10 @@ def test_shortlist_skips_unrelated_and_cancelled_candidates(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     fixture = json.loads(FIXTURE.read_text())
     candidates, source = shortlist(
-        ("Japanese jazz listening bars",), fixture["catalog"], {"jazz-listening-bar"}
+        ("beginner pottery video",), fixture["catalog"], {"kiln"}
     )
     assert source == "deterministic tag matching"
-    assert [c["id"] for c in candidates] == ["early-session", "record-cafe", "ticketed-concert"]
+    assert [c["id"] for c in candidates] == ["clay-club", "form", "loop"]
 
 
 def test_replan_dispatches_again_and_requires_fresh_approval(monkeypatch, capsys):
@@ -84,9 +85,28 @@ def test_replan_dispatches_again_and_requires_fresh_approval(monkeypatch, capsys
 
     run_demo(dispatch, backend="local", interactive=True)
     assert len(batches) == 2
-    assert "jazz-listening-bar" in batches[0] and "jazz-listening-bar" not in batches[1]
+    assert "kiln" in batches[0] and "kiln" not in batches[1]
     trace = capsys.readouterr().out
     assert "London, Thursday 18:30 | £25 each" in trace
-    assert "accepted in this demo: jazz-listening-bar" in trace
-    assert "plan record-cafe: Maya=yes, Alex=no" in trace
-    assert "accepted in this demo: record-cafe" not in trace
+    assert "accepted in this demo: kiln" in trace
+    assert "plan clay-club: Nia=yes, Jo=no" in trace
+    assert "accepted in this demo: clay-club" not in trace
+
+
+def test_pottery_demo_scores_and_simulated_cancellation(monkeypatch, capsys):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    run_demo(lambda jobs: [score_candidate(*job) for job in jobs], backend="local")
+    trace = capsys.readouterr().out
+    for line in [
+        "[overlap] released hook: beginner pottery video",
+        "[local] dispatch 4 score_candidate job(s), one per candidate",
+        "[local] kiln: feasible=True, U_A=7, U_B=6, product=42",
+        "[local] clay-club: feasible=True, U_A=4, U_B=4, product=16",
+        "[local] form: feasible=False, U_A=0, U_B=6, product=0",
+        "[local] loop: feasible=False, U_A=0, U_B=0, product=0",
+        "[agent] Nash winner: Kiln — beginner wheel-throwing taster | London, Thursday 18:30 | £25 each",
+        "[disruption] simulated class cancellation: kiln; replanning requires fresh approval",
+        "[local] dispatch 3 score_candidate job(s), one per candidate",
+        "[agent] Nash winner: Clay Club — hand-building session | London, Friday 19:00 | £18 each",
+    ]:
+        assert line in trace

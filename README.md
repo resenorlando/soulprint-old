@@ -2,7 +2,7 @@
 
 **Share the connection, not the data.** Soulprint discovers common ground from approved interests and sends independent candidate-scoring jobs to Modal to find a meeting both people can make.
 
-Built for the Modal General Track. This prototype uses fictional data: Maya and Alex both like Japanese jazz listening bars, but they don't need to swap histories, schedules, or budget ceilings to find a plan. The deterministic demo proposes a fictional London listening bar on Thursday at 18:30 for £25 each, then replans when the first option is cancelled.
+Built for the Modal General Track. In this fictional demo, Nia and Jo are strangers who saved the same beginner pottery video but never tried pottery. Soulprint helps them find a class without swapping histories, schedules, or budget ceilings. The agent proposes Kiln's beginner wheel-throwing taster in London on Thursday at 18:30 for £25 each. When Kiln is cancelled in the demo, the agent proposes a hand-building session at Clay Club and asks both people to approve it.
 
 ## Try it
 
@@ -31,8 +31,8 @@ The agent uses deterministic tag matching by default. To opt into Claude shortli
 
 ```mermaid
 flowchart LR
-    A["Maya: approved IDs"] --> D["Local per-run HMAC and overlap"]
-    B["Alex: approved IDs"] --> D
+    A["Nia: approved IDs"] --> D["Local per-run HMAC and overlap"]
+    B["Jo: approved IDs"] --> D
     D -->|"Both consent to compare"| C["Shared count"]
     C -->|"Both consent to reveal"| H["Allowed shared hook"]
     H --> S["Agent shortlists catalog candidates"]
@@ -50,19 +50,36 @@ The caller decides which catalog entries to evaluate and reduces each participan
 
 ### Live run
 
-`modal run soulprint/app.py` completed on Modal with **fictional demo data** and scripted approvals. The agent's shortlist, worker results, and selected plan:
+`modal run soulprint/app.py` completed on Modal using **fictional demo data** and scripted approvals. Here is the demo trace, including both batches of worker results and the recovery after the class cancellation:
 
 ```text
-[agent] deterministic tag matching: early-session, jazz-listening-bar, record-cafe, ticketed-concert
+Soulprint | FICTIONAL DEMO DATA | Nia + Jo | Modal
+[consent] scripted demo responses; use --interactive to decide
+[consent] compare approved items: Nia=yes, Jo=yes
+[overlap] 1 shared approved item; no item IDs disclosed
+[consent] reveal approved hooks: Nia=yes, Jo=yes
+[overlap] released hook: beginner pottery video
+[agent] deterministic tag matching: clay-club, form, kiln, loop
 [Modal] dispatch 4 score_candidate job(s), one per candidate
-[Modal] early-session: feasible=False, U_A=0, U_B=6, product=0
-[Modal] jazz-listening-bar: feasible=True, U_A=7, U_B=6, product=42
-[Modal] record-cafe: feasible=True, U_A=4, U_B=4, product=16
-[Modal] ticketed-concert: feasible=False, U_A=0, U_B=0, product=0
-[agent] Nash winner: Japanese Jazz Listening Bar | London, Thursday 18:30 | £25 each
+[Modal] clay-club: feasible=True, U_A=4, U_B=4, product=16
+[Modal] form: feasible=False, U_A=0, U_B=6, product=0
+[Modal] kiln: feasible=True, U_A=7, U_B=6, product=42
+[Modal] loop: feasible=False, U_A=0, U_B=0, product=0
+[agent] Nash winner: Kiln — beginner wheel-throwing taster | London, Thursday 18:30 | £25 each
+[consent] plan kiln: Nia=yes, Jo=yes
+[plan] accepted in this demo: kiln (no reservation created)
+[disruption] simulated class cancellation: kiln; replanning requires fresh approval
+[agent] deterministic tag matching: clay-club, form, loop
+[Modal] dispatch 3 score_candidate job(s), one per candidate
+[Modal] clay-club: feasible=True, U_A=4, U_B=4, product=16
+[Modal] form: feasible=False, U_A=0, U_B=6, product=0
+[Modal] loop: feasible=False, U_A=0, U_B=0, product=0
+[agent] Nash winner: Clay Club — hand-building session | London, Friday 19:00 | £18 each
+[consent] plan clay-club: Nia=yes, Jo=yes
+[plan] accepted in this demo: clay-club (no reservation created)
 ```
 
-The simulated cancellation triggered three more Modal calls. The replacement was Japanese Jazz at the Record Café, Friday 19:00, £18 each. No reservation was created. [Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-7AMBn8Gk0HgujWMsct6wia) (requires workspace access).
+[Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-Ky1bNturplK9tEAQTBrPWp) (requires workspace access). No reservation was created.
 
 ### What stays local
 

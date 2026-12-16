@@ -2,11 +2,10 @@
   "data_status": "FICTIONAL DEMO DATA — all people, listings, prices and availability are sample data.",
   "participants": [
     {
-      "name": "Maya",
+      "name": "Nia",
       "approved_ids": [
-        "demo:record-bar-film",
-        "demo:tokyo-jazz-records",
-        "demo:street-photography"
+        "demo:saved-beginner-pottery",
+        "demo:saved-letterpress"
       ],
       "profile": {
         "budget_gbp": 25,
@@ -18,30 +17,34 @@
           [
             "2026-12-18T18:30:00+00:00",
             "2026-12-18T21:30:00+00:00"
+          ],
+          [
+            "2026-12-19T09:00:00+00:00",
+            "2026-12-19T13:00:00+00:00"
           ]
         ],
         "travel_minutes": {
-          "listening": 18,
-          "cafe": 30,
-          "concert": 34
+          "kiln": 18,
+          "clay-club": 30,
+          "form": 20,
+          "loop": 34
         },
         "max_travel_minutes": 35,
         "format_ratings": {
-          "listening": 5,
-          "cafe": 3,
-          "concert": 4
+          "wheel": 5,
+          "hand-building": 3,
+          "social-pottery": 4
         }
       }
     },
     {
-      "name": "Alex",
+      "name": "Jo",
       "approved_ids": [
-        "demo:record-bar-film",
-        "demo:tokyo-jazz-records",
-        "demo:radio-repair"
+        "demo:saved-beginner-pottery",
+        "demo:saved-paper-making"
       ],
       "profile": {
-        "budget_gbp": 25,
+        "budget_gbp": 35,
         "free": [
           [
             "2026-12-17T16:30:00+00:00",
@@ -50,90 +53,95 @@
           [
             "2026-12-18T18:30:00+00:00",
             "2026-12-18T22:00:00+00:00"
+          ],
+          [
+            "2026-12-19T10:00:00+00:00",
+            "2026-12-19T12:30:00+00:00"
           ]
         ],
         "travel_minutes": {
-          "listening": 24,
-          "cafe": 22,
-          "concert": 40
+          "kiln": 24,
+          "clay-club": 22,
+          "form": 20,
+          "loop": 40
         },
         "max_travel_minutes": 35,
         "format_ratings": {
-          "listening": 4,
-          "cafe": 2,
-          "concert": 5
+          "wheel": 4,
+          "hand-building": 2,
+          "social-pottery": 4
         }
       }
     }
   ],
   "allowed_hooks": {
-    "demo:record-bar-film": "Japanese jazz listening bars"
+    "demo:saved-beginner-pottery": "beginner pottery video"
   },
   "catalog": [
     {
-      "id": "early-session",
-      "title": "Japanese Jazz: Early Listening Session",
-      "city": "London",
-      "start": "2026-12-17T17:00:00+00:00",
-      "end": "2026-12-17T18:00:00+00:00",
-      "price_gbp": 19,
-      "venue_id": "listening",
-      "tags": [
-        "Japanese jazz listening bars"
-      ],
-      "format": "listening"
-    },
-    {
-      "id": "jazz-listening-bar",
-      "title": "Japanese Jazz Listening Bar",
+      "id": "kiln",
+      "title": "Kiln — beginner wheel-throwing taster",
       "city": "London",
       "start": "2026-12-17T18:30:00+00:00",
       "end": "2026-12-17T20:00:00+00:00",
       "price_gbp": 25,
-      "venue_id": "listening",
+      "venue_id": "kiln",
       "tags": [
-        "Japanese jazz listening bars"
+        "beginner pottery video"
       ],
-      "format": "listening"
+      "format": "wheel"
     },
     {
-      "id": "record-cafe",
-      "title": "Japanese Jazz at the Record Café",
+      "id": "clay-club",
+      "title": "Clay Club — hand-building session",
       "city": "London",
       "start": "2026-12-18T19:00:00+00:00",
       "end": "2026-12-18T20:30:00+00:00",
       "price_gbp": 18,
-      "venue_id": "cafe",
+      "venue_id": "clay-club",
       "tags": [
-        "Japanese jazz listening bars"
+        "beginner pottery video"
       ],
-      "format": "cafe"
+      "format": "hand-building"
     },
     {
-      "id": "ticketed-concert",
-      "title": "Japanese Jazz Live Concert",
+      "id": "form",
+      "title": "Form — weekend wheel course",
       "city": "London",
-      "start": "2026-12-18T19:30:00+00:00",
-      "end": "2026-12-18T21:00:00+00:00",
-      "price_gbp": 35,
-      "venue_id": "concert",
+      "start": "2026-12-19T10:00:00+00:00",
+      "end": "2026-12-19T12:00:00+00:00",
+      "price_gbp": 32,
+      "venue_id": "form",
       "tags": [
-        "Japanese jazz listening bars"
+        "beginner pottery video"
       ],
-      "format": "concert"
+      "format": "wheel"
+    },
+    {
+      "id": "loop",
+      "title": "Loop — pottery date night",
+      "city": "London",
+      "start": "2026-12-18T21:30:00+00:00",
+      "end": "2026-12-18T22:30:00+00:00",
+      "price_gbp": 22,
+      "venue_id": "loop",
+      "tags": [
+        "beginner pottery video"
+      ],
+      "format": "social-pottery"
     },
     {
       "id": "print-workshop",
-      "title": "Street Photography Print Workshop",
+      "title": "Letterpress print workshop",
       "city": "London",
       "start": "2026-12-18T19:00:00+00:00",
       "end": "2026-12-18T20:00:00+00:00",
       "price_gbp": 20,
-      "venue_id": "cafe",
+      "venue_id": "print-workshop",
       "tags": [
-        "Street photography"
+        "letterpress"
       ],
-      "format": "cafe"
+      "format": "hand-building"
     }
   ]
 }
