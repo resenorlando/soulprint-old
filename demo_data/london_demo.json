@@ -1,0 +1,139 @@
+{
+  "data_status": "FICTIONAL DEMO DATA — all people, listings, prices and availability are sample data.",
+  "participants": [
+    {
+      "name": "Maya",
+      "approved_ids": [
+        "demo:record-bar-film",
+        "demo:tokyo-jazz-records",
+        "demo:street-photography"
+      ],
+      "profile": {
+        "budget_gbp": 25,
+        "free": [
+          [
+            "2026-12-17T18:00:00+00:00",
+            "2026-12-17T21:00:00+00:00"
+          ],
+          [
+            "2026-12-18T18:30:00+00:00",
+            "2026-12-18T21:30:00+00:00"
+          ]
+        ],
+        "travel_minutes": {
+          "listening": 18,
+          "cafe": 30,
+          "concert": 34
+        },
+        "max_travel_minutes": 35,
+        "format_ratings": {
+          "listening": 5,
+          "cafe": 3,
+          "concert": 4
+        }
+      }
+    },
+    {
+      "name": "Alex",
+      "approved_ids": [
+        "demo:record-bar-film",
+        "demo:tokyo-jazz-records",
+        "demo:radio-repair"
+      ],
+      "profile": {
+        "budget_gbp": 25,
+        "free": [
+          [
+            "2026-12-17T16:30:00+00:00",
+            "2026-12-17T20:30:00+00:00"
+          ],
+          [
+            "2026-12-18T18:30:00+00:00",
+            "2026-12-18T22:00:00+00:00"
+          ]
+        ],
+        "travel_minutes": {
+          "listening": 24,
+          "cafe": 22,
+          "concert": 40
+        },
+        "max_travel_minutes": 35,
+        "format_ratings": {
+          "listening": 4,
+          "cafe": 2,
+          "concert": 5
+        }
+      }
+    }
+  ],
+  "allowed_hooks": {
+    "demo:record-bar-film": "Japanese jazz listening bars"
+  },
+  "catalog": [
+    {
+      "id": "early-session",
+      "title": "Japanese Jazz: Early Listening Session",
+      "city": "London",
+      "start": "2026-12-17T17:00:00+00:00",
+      "end": "2026-12-17T18:00:00+00:00",
+      "price_gbp": 19,
+      "venue_id": "listening",
+      "tags": [
+        "Japanese jazz listening bars"
+      ],
+      "format": "listening"
+    },
+    {
+      "id": "jazz-listening-bar",
+      "title": "Japanese Jazz Listening Bar",
+      "city": "London",
+      "start": "2026-12-17T18:30:00+00:00",
+      "end": "2026-12-17T20:00:00+00:00",
+      "price_gbp": 25,
+      "venue_id": "listening",
+      "tags": [
+        "Japanese jazz listening bars"
+      ],
+      "format": "listening"
+    },
+    {
+      "id": "record-cafe",
+      "title": "Japanese Jazz at the Record Café",
+      "city": "London",
+      "start": "2026-12-18T19:00:00+00:00",
+      "end": "2026-12-18T20:30:00+00:00",
+      "price_gbp": 18,
+      "venue_id": "cafe",
+      "tags": [
+        "Japanese jazz listening bars"
+      ],
+      "format": "cafe"
+    },
+    {
+      "id": "ticketed-concert",
+      "title": "Japanese Jazz Live Concert",
+      "city": "London",
+      "start": "2026-12-18T19:30:00+00:00",
+      "end": "2026-12-18T21:00:00+00:00",
+      "price_gbp": 35,
+      "venue_id": "concert",
+      "tags": [
+        "Japanese jazz listening bars"
+      ],
+      "format": "concert"
+    },
+    {
+      "id": "print-workshop",
+      "title": "Street Photography Print Workshop",
+      "city": "London",
+      "start": "2026-12-18T19:00:00+00:00",
+      "end": "2026-12-18T20:00:00+00:00",
+      "price_gbp": 20,
+      "venue_id": "cafe",
+      "tags": [
+        "Street photography"
+      ],
+      "format": "cafe"
+    }
+  ]
+}
