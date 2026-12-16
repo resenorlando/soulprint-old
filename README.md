@@ -48,6 +48,22 @@ flowchart LR
 
 The caller decides which catalog entries to evaluate and reduces each participant's budget, free windows and travel limits into candidate-specific checks. The `score_candidate` Modal function receives one candidate ID and two signal bundles, independently computes each person's utility, and returns the ID, feasibility and both scores. The caller dispatches one invocation per candidate using `starmap`, discards vetoed options and picks the feasible candidate with the largest Nash product, `U_A × U_B`. After a simulated cancellation the agent repeats the process and requests fresh approval.
 
+### Live run
+
+`modal run soulprint/app.py` completed on Modal with **fictional demo data** and scripted approvals. The agent's shortlist, worker results, and selected plan:
+
+```text
+[agent] deterministic tag matching: early-session, jazz-listening-bar, record-cafe, ticketed-concert
+[Modal] dispatch 4 score_candidate job(s), one per candidate
+[Modal] early-session: feasible=False, U_A=0, U_B=6, product=0
+[Modal] jazz-listening-bar: feasible=True, U_A=7, U_B=6, product=42
+[Modal] record-cafe: feasible=True, U_A=4, U_B=4, product=16
+[Modal] ticketed-concert: feasible=False, U_A=0, U_B=0, product=0
+[agent] Nash winner: Japanese Jazz Listening Bar | London, Thursday 18:30 | £25 each
+```
+
+The simulated cancellation triggered three more Modal calls. The replacement was Japanese Jazz at the Record Café, Friday 19:00, £18 each. No reservation was created. [Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-7AMBn8Gk0HgujWMsct6wia) (requires workspace access).
+
 ### What stays local
 
 The matching key, blinded sets, original item IDs, availability windows, budget ceilings and travel estimates are not sent to Modal or Claude. Claude receives the released hook and eligible fictional listings; Modal sees per-candidate checks and preference signals, which can still leak information. The overlap demo uses HMAC in a single trusted process, **not production private set intersection**. The sample runs do not create real reservations, calendar entries or provider confirmations. See the [protocol and threat model](docs/ARCHITECTURE.md).
