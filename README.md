@@ -2,7 +2,7 @@
 
 **Share the connection, not the data.** Soulprint discovers common ground from approved interests and sends independent candidate-scoring jobs to Modal to find a meeting both people can make.
 
-Built for the Modal General Track. In this fictional demo, Nia and Jo are strangers who saved the same beginner pottery video but never tried pottery. Soulprint helps them find a class without swapping histories, schedules, or budget ceilings. The agent proposes Kiln's beginner wheel-throwing taster in London on Thursday at 18:30 for £25 each. When Kiln is cancelled in the demo, the agent proposes a hand-building session at Clay Club and asks both people to approve it.
+Built for the Modal General Track. In this fictional demo, Nia and Jo are strangers who both saved the same YouTube video, **Soft Static — Basement Session**, by a fictional underground math rock band. They don't need to swap histories, schedules, or budget ceilings to go see the band. The agent proposes an intimate London set at Relay on Thursday at 18:30 for £25 each. After a simulated gig cancellation, it finds a basement gig at Vault and asks both people to approve it.
 
 ## Try it
 
@@ -50,7 +50,7 @@ The caller decides which catalog entries to evaluate and reduces each participan
 
 ### Live run
 
-`modal run soulprint/app.py` completed on Modal using **fictional demo data** and scripted approvals. Here is the demo trace, including both batches of worker results and the recovery after the class cancellation:
+`modal run soulprint/app.py` completed on Modal using **fictional demo data** and scripted approvals. Here is the demo trace, including both batches of worker results and the recovery after the gig cancellation:
 
 ```text
 Soulprint | FICTIONAL DEMO DATA | Nia + Jo | Modal
@@ -58,28 +58,28 @@ Soulprint | FICTIONAL DEMO DATA | Nia + Jo | Modal
 [consent] compare approved items: Nia=yes, Jo=yes
 [overlap] 1 shared approved item; no item IDs disclosed
 [consent] reveal approved hooks: Nia=yes, Jo=yes
-[overlap] released hook: beginner pottery video
-[agent] deterministic tag matching: clay-club, form, kiln, loop
+[overlap] released hook: Soft Static — Basement Session
+[agent] deterministic tag matching: form, loop, relay, vault
 [Modal] dispatch 4 score_candidate job(s), one per candidate
-[Modal] clay-club: feasible=True, U_A=4, U_B=4, product=16
 [Modal] form: feasible=False, U_A=0, U_B=6, product=0
-[Modal] kiln: feasible=True, U_A=7, U_B=6, product=42
 [Modal] loop: feasible=False, U_A=0, U_B=0, product=0
-[agent] Nash winner: Kiln — beginner wheel-throwing taster | London, Thursday 18:30 | £25 each
-[consent] plan kiln: Nia=yes, Jo=yes
-[plan] accepted in this demo: kiln (no reservation created)
-[disruption] simulated class cancellation: kiln; replanning requires fresh approval
-[agent] deterministic tag matching: clay-club, form, loop
+[Modal] relay: feasible=True, U_A=7, U_B=6, product=42
+[Modal] vault: feasible=True, U_A=4, U_B=4, product=16
+[agent] Nash winner: Relay — intimate live set | London, Thursday 18:30 | £25 each
+[consent] plan relay: Nia=yes, Jo=yes
+[plan] accepted in this demo: relay (no reservation created)
+[disruption] simulated gig cancellation: relay; replanning requires fresh approval
+[agent] deterministic tag matching: form, loop, vault
 [Modal] dispatch 3 score_candidate job(s), one per candidate
-[Modal] clay-club: feasible=True, U_A=4, U_B=4, product=16
 [Modal] form: feasible=False, U_A=0, U_B=6, product=0
 [Modal] loop: feasible=False, U_A=0, U_B=0, product=0
-[agent] Nash winner: Clay Club — hand-building session | London, Friday 19:00 | £18 each
-[consent] plan clay-club: Nia=yes, Jo=yes
-[plan] accepted in this demo: clay-club (no reservation created)
+[Modal] vault: feasible=True, U_A=4, U_B=4, product=16
+[agent] Nash winner: Vault — basement gig | London, Friday 19:00 | £18 each
+[consent] plan vault: Nia=yes, Jo=yes
+[plan] accepted in this demo: vault (no reservation created)
 ```
 
-[Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-Ky1bNturplK9tEAQTBrPWp) (requires workspace access). No reservation was created.
+[Modal run dashboard](https://modal.com/apps/banana-ccv/main/ap-2Y4WAad5y7fCYaXPZHLPSQ) (requires workspace access). No reservation was created.
 
 ### What stays local
 

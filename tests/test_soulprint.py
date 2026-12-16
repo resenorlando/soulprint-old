@@ -41,7 +41,7 @@ def test_candidate_local_constraints_do_not_include_private_values():
     fixture = json.loads(FIXTURE.read_text())
     nia, jo = (participant["profile"] for participant in fixture["participants"])
     activities = {candidate["id"]: candidate for candidate in fixture["catalog"]}
-    winner = assess(activities["kiln"], nia)
+    winner = assess(activities["relay"], nia)
     assert winner == {
         "within_budget": True, "available": True, "reachable": True,
         "format_rating": 5, "short_trip": True,
@@ -66,11 +66,12 @@ def test_nash_selects_maximum_product_with_deterministic_tie_break():
 def test_shortlist_skips_unrelated_and_cancelled_candidates(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     fixture = json.loads(FIXTURE.read_text())
+    unrelated = dict(fixture["catalog"][0], id="unrelated", tags=["unrelated"])
     candidates, source = shortlist(
-        ("beginner pottery video",), fixture["catalog"], {"kiln"}
+        ("Soft Static — Basement Session",), [*fixture["catalog"], unrelated], {"relay"}
     )
     assert source == "deterministic tag matching"
-    assert [c["id"] for c in candidates] == ["clay-club", "form", "loop"]
+    assert [c["id"] for c in candidates] == ["form", "loop", "vault"]
 
 
 def test_replan_dispatches_again_and_requires_fresh_approval(monkeypatch, capsys):
@@ -85,28 +86,28 @@ def test_replan_dispatches_again_and_requires_fresh_approval(monkeypatch, capsys
 
     run_demo(dispatch, backend="local", interactive=True)
     assert len(batches) == 2
-    assert "kiln" in batches[0] and "kiln" not in batches[1]
+    assert "relay" in batches[0] and "relay" not in batches[1]
     trace = capsys.readouterr().out
     assert "London, Thursday 18:30 | £25 each" in trace
-    assert "accepted in this demo: kiln" in trace
-    assert "plan clay-club: Nia=yes, Jo=no" in trace
-    assert "accepted in this demo: clay-club" not in trace
+    assert "accepted in this demo: relay" in trace
+    assert "plan vault: Nia=yes, Jo=no" in trace
+    assert "accepted in this demo: vault" not in trace
 
 
-def test_pottery_demo_scores_and_simulated_cancellation(monkeypatch, capsys):
+def test_soft_static_demo_scores_and_simulated_cancellation(monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     run_demo(lambda jobs: [score_candidate(*job) for job in jobs], backend="local")
     trace = capsys.readouterr().out
     for line in [
-        "[overlap] released hook: beginner pottery video",
+        "[overlap] released hook: Soft Static — Basement Session",
         "[local] dispatch 4 score_candidate job(s), one per candidate",
-        "[local] kiln: feasible=True, U_A=7, U_B=6, product=42",
-        "[local] clay-club: feasible=True, U_A=4, U_B=4, product=16",
+        "[local] relay: feasible=True, U_A=7, U_B=6, product=42",
+        "[local] vault: feasible=True, U_A=4, U_B=4, product=16",
         "[local] form: feasible=False, U_A=0, U_B=6, product=0",
         "[local] loop: feasible=False, U_A=0, U_B=0, product=0",
-        "[agent] Nash winner: Kiln — beginner wheel-throwing taster | London, Thursday 18:30 | £25 each",
-        "[disruption] simulated class cancellation: kiln; replanning requires fresh approval",
+        "[agent] Nash winner: Relay — intimate live set | London, Thursday 18:30 | £25 each",
+        "[disruption] simulated gig cancellation: relay; replanning requires fresh approval",
         "[local] dispatch 3 score_candidate job(s), one per candidate",
-        "[agent] Nash winner: Clay Club — hand-building session | London, Friday 19:00 | £18 each",
+        "[agent] Nash winner: Vault — basement gig | London, Friday 19:00 | £18 each",
     ]:
         assert line in trace
